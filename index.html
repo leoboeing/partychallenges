@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🎉 Party Challenge - Firebase</title>
+    <title>🎉 Party Challenges</title>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
     
     <!-- ============================================ -->
@@ -19,10 +19,12 @@
             --neon-yellow: #FFD600;
             --neon-purple: #A855F7;
             --neon-orange: #FF6B35;
+            --neon-red: #FF0000;
             --dark-bg: #0A0E27;
             --card-bg: #1A1F3A;
             --text-white: #FFFFFF;
             --text-gray: #B4B8D4;
+            --neon-green: #00FF00;
         }
 
         * {
@@ -428,7 +430,24 @@
             font-family: 'Fredoka', sans-serif;
             font-size: 4em;
             font-weight: 700;
-            background: linear-gradient(135deg, var(--neon-pink), var(--neon-yellow));
+            background: linear-gradient(135deg, var(--neon-green), var(--neon-yellow));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            z-index: 1000;
+            pointer-events: none;
+            animation: popupAnimation 1s ease-out forwards;
+        }
+
+        .penalty-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 4em;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--neon-red), var(--neon-orange));
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -527,6 +546,40 @@
                 font-size: 1em;
             }
         }
+
+        .btn-skip {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--neon-orange);
+            border-radius: 10px;
+            background: rgba(255, 107, 53, 0.1);
+            color: var(--neon-orange);
+            font-size: 0.95em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Fredoka', sans-serif;
+            margin-top: 10px;
+        }
+
+        .btn-skip:hover {
+            background: rgba(255, 107, 53, 0.2);
+            transform: scale(1.02);
+            border-color: var(--neon-pink);
+            color: var(--neon-pink);
+        }
+
+        .btn-skip:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: scale(1);
+        }
+
+        .penalty-text {
+            font-size: 0.85em;
+            opacity: 0.8;
+        }
+
     </style>
 </head>
 <body>
@@ -540,7 +593,7 @@
     <div class="container">
         <!-- Welcome Screen -->
         <div id="welcomeScreen" class="welcome-screen">
-            <h1 class="logo">🎉 Party Challenge!</h1>
+            <h1 class="logo">🎉 Party Challenges!</h1>
             <p class="subtitle">Complete desafios e domine a festa<br><small>🌐 Ranking compartilhado em tempo real</small></p>
             
             <div class="input-group">
@@ -646,27 +699,63 @@
         // DESAFIOS DO JOGO
         // ============================================
         const CHALLENGES = [
-            { text: "Oferecer um copo de água para alguém", points: 10 },
-            { text: "Propor um brinde criativo", points: 15 },
-            { text: "Conseguir uma resposta 'sim' de alguém", points: 10 },
-            { text: "Contar uma mentira e alguém acreditar", points: 20 },
-            { text: "Fazer alguém rir alto", points: 15 },
-            { text: "Elogiar um desconhecido sinceramente", points: 15 },
-            { text: "Tirar uma foto engraçada com alguém", points: 10 },
-            { text: "Ensinar alguém um passo de dança", points: 20 },
-            { text: "Fazer alguém dizer 'eu te amo'", points: 25 },
-            { text: "Contar uma piada e todo mundo rir", points: 20 },
-            { text: "Descobrir o signo de 3 pessoas", points: 15 },
-            { text: "Receber um abraço de alguém novo", points: 10 },
-            { text: "Fazer alguém te dar um high-five", points: 10 },
-            { text: "Cantar uma música para alguém", points: 20 },
-            { text: "Ganhar um elogio de alguém", points: 15 },
-            { text: "Fazer alguém imitar você", points: 15 },
-            { text: "Trocar de lugar com alguém", points: 10 },
-            { text: "Descobrir um talento secreto de alguém", points: 20 },
-            { text: "Fazer alguém contar um segredo leve", points: 25 },
-            { text: "Conseguir que alguém faça um elogio para outra pessoa", points: 15 }
+            { text: "Elogiar um desconhecido sinceramente", points: 15, penalty: 7 },
+            { text: "Tirar uma foto engraçada com alguém", points: 10, penalty: 5 },
+            { text: "Ensinar alguém um passo de dança", points: 20, penalty: 10 },
+            { text: "Fazer alguém dizer 'eu te amo'", points: 25, penalty: 12 },
+            { text: "Contar uma piada e todo mundo rir", points: 20, penalty: 10 },
+            { text: "Descobrir o signo de 3 pessoas", points: 15, penalty: 7 },
+            { text: "Receber um abraço de alguém novo", points: 10, penalty: 5 },
+            { text: "Fazer alguém te dar um high-five", points: 10, penalty: 5 },
+            { text: "Cantar uma música para alguém", points: 20, penalty: 10 },
+            { text: "Ganhar um elogio de alguém", points: 15, penalty: 7 },
+            { text: "Descobrir um talento secreto de alguém", points: 20, penalty: 10 },
+            { text: "Fazer alguém contar um segredo leve", points: 25, penalty: 12 },
+            { text: "Conseguir que alguém faça um elogio para outra pessoa", points: 15, penalty: 7 },
+            // Quebra-gelo
+            { text: "Oferecer um copo de água para alguém", points: 5, penalty: 10 },
+            { text: "Fazer um brinde com pelo menos 3 pessoas", points: 5, penalty: 10 },
+            { text: "Descobrir o nome de alguém que você ainda não conhece", points: 5, penalty: 10 },
+            { text: "Elogiar sinceramente um desconhecido", points: 10, penalty: 10 },
+            { text: "Perguntar a alguém como foi o dia dela", points: 5, penalty: 10 },
+            { text: "Fazer alguém sorrir (vale micro sorriso)", points: 5, penalty: 10 },
+            { text: "Bater palma no ritmo de uma música por 10 segundos", points: 5, penalty: 10 },
+            { text: "Dar um cumprimento criativo (não pode ser aperto de mão comum)", points: 10, penalty: 10 },
+            // Sociais divertidos
+            { text: "Fazer alguém rir de verdade", points: 10, penalty: 10 },
+            { text: "Conseguir um 'sim' de alguém para qualquer pergunta", points: 10, penalty: 5 },
+            { text: "Convencer alguém a dançar nem que seja por 5 segundos", points: 15, penalty: 7 },
+            { text: "Contar uma história absurda e alguém acreditar", points: 15, penalty: 7 },
+            { text: "Fazer alguém repetir uma frase engraçada", points: 10, penalty: 5 },
+            { text: "Convencer duas pessoas que não se conhecem a se cumprimentarem", points: 10, penalty: 5 },
+            { text: "Criar um apelido para alguém e fazer ela aceitar", points: 10, penalty: 5 },
+            { text: "Fazer alguém brindar por um motivo totalmente aleatório", points: 10, penalty: 5 },
+            // Carisma / ousadia
+            { text: "Iniciar uma conversa com alguém totalmente desconhecido", points: 10, penalty: 5 },
+            { text: "Fazer um elogio criativo (não pode ser aparência óbvia)", points: 15, penalty: 7 },
+            { text: "Convencer alguém a tirar uma foto fazendo pose estranha", points: 15, penalty: 7 },
+            { text: "Fazer alguém te contar um segredo inofensivo", points: 15, penalty: 7 },
+            { text: "Apresentar duas pessoas como se fossem velhos amigos", points: 10, penalty: 5 },
+            { text: "Fazer alguém mudar de lugar (levantar, sentar ou trocar cadeira)", points: 10, penalty: 5 },
+            // Engraçados / performáticos
+            { text: "Fingir que você conhece alguém há anos (sem exagerar)", points: 15, penalty: 7 },
+            { text: "Contar uma mentira absurda e alguém acreditar", points: 15, penalty: 7 },
+            { text: "Fazer uma dancinha aleatória por 5 segundos", points: 15, penalty: 7 },
+            { text: "Inventar um mini discurso de agradecimento", points: 10, penalty: 5 },
+            { text: "Criar um grito de guerra improvisado", points: 15, penalty: 7 },
+            { text: "Fingir que está sendo entrevistado por 10 segundos", points: 10, penalty: 5 },
+            { text: "Fazer uma comemoração exagerada por algo pequeno", points: 10, penalty: 5 },
+            // Caóticos leves
+            { text: "Convencer alguém a brindar sem motivo nenhum", points: 10, penalty: 5 },
+            { text: "Fazer alguém repetir um trava-língua", points: 10, penalty: 5 },
+            { text: "Criar uma regra nova da festa e fazer alguém aceitar", points: 15, penalty: 7 },
+            { text: "Fazer alguém te imitar por 10 segundos", points: 15, penalty: 7 },
+            { text: "Convencer alguém que já é muito tarde ou muito cedo", points: 10, penalty: 5 },
+            { text: "Começar uma contagem regressiva e fazer alguém entrar junto", points: 10, penalty: 5 }
         ];
+
+        // Configuração: número de desafios simultâneos na tela
+        const NUM_DESAFIOS_SIMULTANEOS = 3; // ALTERE ESTE NÚMERO (1, 2, 3, 4, etc.)
 
         // ============================================
         // ESTADO DO JOGO
@@ -702,6 +791,29 @@
         // Gerar ID único para o jogador
         function generatePlayerId() {
             return 'player_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        }
+
+        // Buscar jogador existente pelo nome
+        async function findPlayerByName(name) {
+            try {
+                const snapshot = await database.ref('party_players').once('value');
+                let foundPlayer = null;
+                
+                snapshot.forEach((child) => {
+                    const playerData = child.val();
+                    if (playerData.name === name) {
+                        foundPlayer = {
+                            id: child.key,
+                            ...playerData
+                        };
+                    }
+                });
+                
+                return foundPlayer;
+            } catch (error) {
+                console.error('Erro ao buscar jogador:', error);
+                return null;
+            }
         }
 
         // Salvar pontuação no Firebase
@@ -800,11 +912,25 @@
             startBtn.textContent = 'Carregando...';
 
             gameState.playerName = name;
-            gameState.playerId = generatePlayerId();
-            playerNameDisplay.textContent = name;
             
-            // Salvar jogador inicial no Firebase
-            await savePlayerScore();
+            // NOVO: Verificar se jogador já existe
+            const existingPlayer = await findPlayerByName(name);
+            
+            if (existingPlayer) {
+                // Jogador encontrado - usar dados existentes
+                gameState.playerId = existingPlayer.id;
+                gameState.score = existingPlayer.score;
+                console.log(`✅ Bem-vindo de volta, ${name}! Pontuação recuperada: ${gameState.score}`);
+            } else {
+                // Jogador novo - criar registro
+                gameState.playerId = generatePlayerId();
+                gameState.score = 0;
+                await savePlayerScore();
+                console.log(`✅ Novo jogador criado: ${name}`);
+            }
+            
+            playerNameDisplay.textContent = name;
+            scoreDisplay.textContent = gameState.score;
 
             welcomeScreen.classList.add('hidden');
             gameScreen.classList.remove('hidden');
@@ -818,7 +944,7 @@
 
         // Inicializar desafios
         function initializeChallenges() {
-            gameState.currentChallenges = getRandomChallenges(2);
+            gameState.currentChallenges = getRandomChallenges(NUM_DESAFIOS_SIMULTANEOS);
             renderChallenges();
         }
 
@@ -862,6 +988,9 @@
                     <button class="btn-complete" onclick="completeChallenge(${index})">
                         ✅ Concluí!
                     </button>
+                    <button class="btn-skip" onclick="skipChallenge(${index})">
+                        ❌ Desistir <span class="penalty-text">(-${challenge.penalty} pts)</span>
+                    </button>
                 `;
                 challengesContainer.appendChild(card);
             });
@@ -903,11 +1032,60 @@
             }
         }
 
+        // Desistir de desafio
+        async function skipChallenge(index) {
+            const challenge = gameState.currentChallenges[index];
+            const now = Date.now();
+            const lastClick = gameState.lastClickTimes[challenge.originalIndex] || 0;
+
+            // Prevenção de cliques rápidos (3 segundos)
+            if (now - lastClick < 3000) {
+                return;
+            }
+
+            gameState.lastClickTimes[challenge.originalIndex] = now;
+            gameState.completedChallenges.add(challenge.originalIndex);
+            
+            // Remover pontos (penalidade)
+            gameState.score = Math.max(0, gameState.score - challenge.penalty);
+            scoreDisplay.textContent = gameState.score;
+
+            // Salvar pontuação atualizada no Firebase
+            await savePlayerScore();
+
+            // Animação de penalidade
+            showPenaltyPopup(challenge.penalty);
+
+            // Substituir desafio
+            const newChallenge = getRandomChallenges(1)[0];
+            gameState.currentChallenges[index] = newChallenge;
+            
+            renderChallenges();
+
+            // Atualizar ranking se estiver visível
+            if (!rankingSection.classList.contains('hidden')) {
+                await renderRanking();
+            }
+        }
+
         // Mostrar popup de pontos
         function showPointsPopup(points) {
             const popup = document.createElement('div');
             popup.className = 'points-popup';
             popup.textContent = `+${points}`;
+            document.body.appendChild(popup);
+
+            setTimeout(() => {
+                popup.remove();
+            }, 1000);
+        }
+
+        // Mostrar popup de penalidade
+        function showPenaltyPopup(penalty) {
+            const popup = document.createElement('div');
+            popup.className = 'penalty-popup';
+            //popup.style.background = 'linear-gradient(135deg, var(--neon-orange), var(--neon-pink))';
+            popup.textContent = `-${penalty}`;
             document.body.appendChild(popup);
 
             setTimeout(() => {
@@ -938,6 +1116,10 @@
 
         // Expor função globalmente
         window.completeChallenge = completeChallenge;
+
+        // Expor funções globalmente
+        window.completeChallenge = completeChallenge;
+        window.skipChallenge = skipChallenge;
 
         console.log('🎉 Aplicativo pronto! Configure o Firebase e divirta-se!');
     </script>
