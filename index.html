@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 Party Challenge - Firebase</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- ============================================ -->
+    <!-- FIREBASE SDK - NÃO ALTERAR -->
+    <!-- ============================================ -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    
+    <style>
+        :root {
+            --neon-pink: #FF2E97;
+            --neon-blue: #00D9FF;
+            --neon-yellow: #FFD600;
+            --neon-purple: #A855F7;
+            --neon-orange: #FF6B35;
+            --dark-bg: #0A0E27;
+            --card-bg: #1A1F3A;
+            --text-white: #FFFFFF;
+            --text-gray: #B4B8D4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0A0E27 0%, #1A1F3A 50%, #2A1E3A 100%);
+            min-height: 100vh;
+            color: var(--text-white);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        .particle:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, var(--neon-pink), transparent);
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .particle:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, var(--neon-blue), transparent);
+            top: 60%;
+            right: 10%;
+            animation-delay: 3s;
+        }
+
+        .particle:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, var(--neon-yellow), transparent);
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 6s;
+        }
+
+        .particle:nth-child(4) {
+            width: 70px;
+            height: 70px;
+            background: radial-gradient(circle, var(--neon-purple), transparent);
+            top: 30%;
+            right: 30%;
+            animation-delay: 9s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -30px) scale(1.1); }
+            50% { transform: translate(-20px, 20px) scale(0.9); }
+            75% { transform: translate(20px, 30px) scale(1.05); }
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-screen {
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .logo {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 3.5em;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-yellow), var(--neon-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: var(--text-gray);
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        .input-group {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 46, 151, 0.2);
+        }
+
+        .input-label {
+            display: block;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            color: var(--neon-pink);
+            font-weight: 600;
+        }
+
+        .name-input {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1.1em;
+            border: 2px solid var(--neon-blue);
+            border-radius: 15px;
+            background: rgba(0, 217, 255, 0.05);
+            color: var(--text-white);
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .name-input:focus {
+            border-color: var(--neon-pink);
+            background: rgba(255, 46, 151, 0.05);
+            box-shadow: 0 0 20px rgba(255, 46, 151, 0.3);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 18px;
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: 600;
+            border: none;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-orange));
+            color: var(--text-white);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Fredoka', sans-serif;
+            box-shadow: 0 5px 20px rgba(255, 46, 151, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 46, 151, 0.6);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .game-screen {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(0, 217, 255, 0.2);
+        }
+
+        .player-info {
+            flex: 1;
+        }
+
+        .player-name {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.5em;
+            color: var(--neon-yellow);
+            margin-bottom: 5px;
+        }
+
+        .player-score {
+            font-size: 2em;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .menu-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--neon-blue);
+            border-radius: 10px;
+            color: var(--neon-blue);
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .menu-btn:hover {
+            background: rgba(0, 217, 255, 0.2);
+            border-color: var(--neon-pink);
+            color: var(--neon-pink);
+        }
+
+        .challenges-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .challenge-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .challenge-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--neon-pink), var(--neon-yellow), var(--neon-blue));
+        }
+
+        .challenge-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .challenge-points {
+            display: inline-block;
+            padding: 8px 15px;
+            background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            box-shadow: 0 3px 10px rgba(168, 85, 247, 0.4);
+        }
+
+        .challenge-text {
+            font-size: 1.15em;
+            line-height: 1.5;
+            color: var(--text-white);
+            margin-bottom: 20px;
+            min-height: 60px;
+        }
+
+        .btn-complete {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            color: var(--text-white);
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Fredoka', sans-serif;
+            box-shadow: 0 4px 15px rgba(0, 217, 255, 0.4);
+        }
+
+        .btn-complete:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 217, 255, 0.6);
+        }
+
+        .btn-complete:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: scale(1);
+        }
+
+        .ranking-section {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 214, 0, 0.2);
+        }
+
+        .ranking-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8em;
+            color: var(--neon-yellow);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .ranking-subtitle {
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+
+        .ranking-list {
+            list-style: none;
+        }
+
+        .ranking-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border-left: 4px solid var(--neon-blue);
+            transition: all 0.3s ease;
+        }
+
+        .ranking-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .ranking-item.current-player {
+            background: rgba(255, 46, 151, 0.2);
+            border-left-color: var(--neon-pink);
+        }
+
+        .ranking-position {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--neon-yellow);
+            margin-right: 15px;
+            min-width: 40px;
+        }
+
+        .ranking-name {
+            flex: 1;
+            font-size: 1.1em;
+        }
+
+        .ranking-score {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--neon-pink);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: var(--text-gray);
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top-color: var(--neon-pink);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .points-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 4em;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-yellow));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            z-index: 1000;
+            pointer-events: none;
+            animation: popupAnimation 1s ease-out forwards;
+        }
+
+        @keyframes popupAnimation {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.5);
+            }
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -60%) scale(1.2);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -80%) scale(1);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .online-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #00FF88;
+            border-radius: 50%;
+            margin-left: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .config-warning {
+            background: rgba(255, 107, 53, 0.2);
+            border: 2px solid var(--neon-orange);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .config-warning h3 {
+            color: var(--neon-yellow);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .config-warning ol {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+
+        .config-warning code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: var(--neon-blue);
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 2.5em;
+            }
+
+            .subtitle {
+                font-size: 1em;
+            }
+
+            .player-score {
+                font-size: 1.5em;
+            }
+
+            .challenge-text {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div id="welcomeScreen" class="welcome-screen">
+            <h1 class="logo">🎉 Party Challenge!</h1>
+            <p class="subtitle">Complete desafios e domine a festa<br><small>🌐 Ranking compartilhado em tempo real</small></p>
+            
+            <div class="input-group">
+                <label class="input-label">Como você se chama?</label>
+                <input 
+                    type="text" 
+                    id="nameInput" 
+                    class="name-input" 
+                    placeholder="Digite seu nome..."
+                    maxlength="20"
+                />
+                <button id="startBtn" class="btn-primary">Começar o Jogo! 🚀</button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="game-screen hidden">
+            <div class="header">
+                <div class="player-info">
+                    <div class="player-name" id="playerNameDisplay"></div>
+                    <div class="player-score"><span id="scoreDisplay">0</span> pts</div>
+                </div>
+                <button id="rankingBtn" class="menu-btn">🏆 Ranking</button>
+            </div>
+
+            <div class="challenges-container" id="challengesContainer">
+                <!-- Challenges will be inserted here -->
+            </div>
+
+            <div id="rankingSection" class="ranking-section hidden">
+                <h2 class="ranking-title">🏆 Ranking Global <span class="online-indicator"></span></h2>
+                <p class="ranking-subtitle">Compartilhado entre todos os jogadores</p>
+                <div id="rankingLoading" class="loading">
+                    <div class="spinner"></div>
+                    <p>Carregando ranking...</p>
+                </div>
+                <ul id="rankingList" class="ranking-list"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // CONFIGURAÇÃO FIREBASE
+        // ============================================
+        // PASSO 1: Vá em https://console.firebase.google.com
+        // PASSO 2: Crie um novo projeto (pode colocar qualquer nome)
+        // PASSO 3: Vá em "Build" → "Realtime Database" → "Criar banco de dados"
+        // PASSO 4: Escolha localização e modo "Teste" (depois pode mudar para produção)
+        // PASSO 5: Vá em "Configurações do projeto" → "Seus apps" → Adicione um app Web
+        // PASSO 6: COPIE AS CREDENCIAIS e SUBSTITUA ABAIXO:
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDlQt8ZpqHR-l310wA1CjG9X85Qsrn-SLg",
+            authDomain: "partychallenges.firebaseapp.com",
+            databaseURL: "https://partychallenges-default-rtdb.firebaseio.com",
+            projectId: "partychallenges",
+            storageBucket: "partychallenges.firebasestorage.app",
+            messagingSenderId: "1039730456003",
+            appId: "1:1039730456003:web:721442f1ddeb8c066db976"
+        };
+
+        // ============================================
+        // VERIFICAÇÃO DE CONFIGURAÇÃO
+        // ============================================
+        if (firebaseConfig.apiKey === "COLE_SUA_API_KEY_AQUI") {
+            document.body.innerHTML = `
+                <div class="container">
+                    <div class="welcome-screen">
+                        <h1 class="logo">⚠️ Configuração Necessária</h1>
+                        <div class="config-warning">
+                            <h3>Siga estes passos para configurar o Firebase:</h3>
+                            <ol>
+                                <li>Acesse <a href="https://console.firebase.google.com" target="_blank" style="color: var(--neon-blue);">Firebase Console</a></li>
+                                <li>Clique em "Adicionar projeto" e escolha um nome</li>
+                                <li>No menu lateral: <code>Build</code> → <code>Realtime Database</code></li>
+                                <li>Clique em "Criar banco de dados" e escolha modo <code>Teste</code></li>
+                                <li>Vá em "Configurações do projeto" (ícone de engrenagem)</li>
+                                <li>Role até "Seus apps" e clique no ícone <code>&lt;/&gt;</code> (Web)</li>
+                                <li>Copie o objeto <code>firebaseConfig</code> que aparecerá</li>
+                                <li>Cole no código HTML substituindo as credenciais atuais</li>
+                                <li>Salve o arquivo e atualize a página!</li>
+                            </ol>
+                            <br>
+                            <p style="text-align: center; color: var(--text-gray);">
+                                <strong>Dica:</strong> Procure no código por <code>firebaseConfig</code> (linha ~412)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            throw new Error('Firebase não configurado');
+        }
+
+        // ============================================
+        // INICIALIZAÇÃO DO FIREBASE
+        // ============================================
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+        console.log('✅ Firebase inicializado com sucesso!');
+
+        // ============================================
+        // DESAFIOS DO JOGO
+        // ============================================
+        const CHALLENGES = [
+            { text: "Oferecer um copo de água para alguém", points: 10 },
+            { text: "Propor um brinde criativo", points: 15 },
+            { text: "Conseguir uma resposta 'sim' de alguém", points: 10 },
+            { text: "Contar uma mentira e alguém acreditar", points: 20 },
+            { text: "Fazer alguém rir alto", points: 15 },
+            { text: "Elogiar um desconhecido sinceramente", points: 15 },
+            { text: "Tirar uma foto engraçada com alguém", points: 10 },
+            { text: "Ensinar alguém um passo de dança", points: 20 },
+            { text: "Fazer alguém dizer 'eu te amo'", points: 25 },
+            { text: "Contar uma piada e todo mundo rir", points: 20 },
+            { text: "Descobrir o signo de 3 pessoas", points: 15 },
+            { text: "Receber um abraço de alguém novo", points: 10 },
+            { text: "Fazer alguém te dar um high-five", points: 10 },
+            { text: "Cantar uma música para alguém", points: 20 },
+            { text: "Ganhar um elogio de alguém", points: 15 },
+            { text: "Fazer alguém imitar você", points: 15 },
+            { text: "Trocar de lugar com alguém", points: 10 },
+            { text: "Descobrir um talento secreto de alguém", points: 20 },
+            { text: "Fazer alguém contar um segredo leve", points: 25 },
+            { text: "Conseguir que alguém faça um elogio para outra pessoa", points: 15 }
+        ];
+
+        // ============================================
+        // ESTADO DO JOGO
+        // ============================================
+        let gameState = {
+            playerName: '',
+            playerId: '',
+            score: 0,
+            completedChallenges: new Set(),
+            currentChallenges: [],
+            lastClickTimes: {}
+        };
+
+        // ============================================
+        // ELEMENTOS DOM
+        // ============================================
+        const welcomeScreen = document.getElementById('welcomeScreen');
+        const gameScreen = document.getElementById('gameScreen');
+        const nameInput = document.getElementById('nameInput');
+        const startBtn = document.getElementById('startBtn');
+        const playerNameDisplay = document.getElementById('playerNameDisplay');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const challengesContainer = document.getElementById('challengesContainer');
+        const rankingBtn = document.getElementById('rankingBtn');
+        const rankingSection = document.getElementById('rankingSection');
+        const rankingList = document.getElementById('rankingList');
+        const rankingLoading = document.getElementById('rankingLoading');
+
+        // ============================================
+        // FUNÇÕES FIREBASE
+        // ============================================
+
+        // Gerar ID único para o jogador
+        function generatePlayerId() {
+            return 'player_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        }
+
+        // Salvar pontuação no Firebase
+        async function savePlayerScore() {
+            try {
+                await database.ref(`party_players/${gameState.playerId}`).set({
+                    name: gameState.playerName,
+                    score: gameState.score,
+                    lastUpdate: Date.now()
+                });
+                console.log('✅ Pontuação salva no Firebase!');
+            } catch (error) {
+                console.error('❌ Erro ao salvar pontuação:', error);
+            }
+        }
+
+        // Carregar ranking do Firebase
+        async function loadRanking() {
+            try {
+                const snapshot = await database.ref('party_players').once('value');
+                const players = [];
+                
+                snapshot.forEach((child) => {
+                    players.push({
+                        id: child.key,
+                        ...child.val()
+                    });
+                });
+
+                // Ordenar por pontuação (maior para menor)
+                players.sort((a, b) => b.score - a.score);
+                return players;
+            } catch (error) {
+                console.error('❌ Erro ao carregar ranking:', error);
+                return [];
+            }
+        }
+
+        // Renderizar ranking
+        async function renderRanking() {
+            rankingLoading.style.display = 'block';
+            rankingList.innerHTML = '';
+
+            try {
+                const players = await loadRanking();
+                rankingLoading.style.display = 'none';
+
+                if (players.length === 0) {
+                    rankingList.innerHTML = '<li style="text-align: center; padding: 20px; color: var(--text-gray);">Nenhum jogador ainda. Seja o primeiro!</li>';
+                    return;
+                }
+
+                players.slice(0, 20).forEach((player, index) => {
+                    const li = document.createElement('li');
+                    li.className = 'ranking-item';
+                    
+                    if (player.id === gameState.playerId) {
+                        li.classList.add('current-player');
+                    }
+
+                    const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : '';
+                    
+                    li.innerHTML = `
+                        <span class="ranking-position">${medal || (index + 1)}</span>
+                        <span class="ranking-name">${player.name}</span>
+                        <span class="ranking-score">${player.score} pts</span>
+                    `;
+                    rankingList.appendChild(li);
+                });
+            } catch (error) {
+                console.error('❌ Erro ao renderizar ranking:', error);
+                rankingLoading.style.display = 'none';
+                rankingList.innerHTML = '<li style="text-align: center; padding: 20px; color: var(--neon-orange);">Erro ao carregar ranking</li>';
+            }
+        }
+
+        // ============================================
+        // FUNÇÕES DO JOGO
+        // ============================================
+
+        // Iniciar jogo
+        startBtn.addEventListener('click', startGame);
+        nameInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') startGame();
+        });
+
+        async function startGame() {
+            const name = nameInput.value.trim();
+            if (!name) {
+                nameInput.style.borderColor = 'var(--neon-orange)';
+                nameInput.placeholder = 'Por favor, digite seu nome!';
+                return;
+            }
+
+            startBtn.disabled = true;
+            startBtn.textContent = 'Carregando...';
+
+            gameState.playerName = name;
+            gameState.playerId = generatePlayerId();
+            playerNameDisplay.textContent = name;
+            
+            // Salvar jogador inicial no Firebase
+            await savePlayerScore();
+
+            welcomeScreen.classList.add('hidden');
+            gameScreen.classList.remove('hidden');
+
+            initializeChallenges();
+            await renderRanking();
+
+            startBtn.disabled = false;
+            startBtn.textContent = 'Começar o Jogo! 🚀';
+        }
+
+        // Inicializar desafios
+        function initializeChallenges() {
+            gameState.currentChallenges = getRandomChallenges(2);
+            renderChallenges();
+        }
+
+        // Obter desafios aleatórios
+        function getRandomChallenges(count) {
+            const availableChallenges = CHALLENGES.filter((_, index) => 
+                !gameState.completedChallenges.has(index)
+            );
+
+            if (availableChallenges.length === 0) {
+                gameState.completedChallenges.clear();
+                return getRandomChallenges(count);
+            }
+
+            const selected = [];
+            const usedIndices = new Set();
+
+            while (selected.length < count && selected.length < availableChallenges.length) {
+                const randomIndex = Math.floor(Math.random() * CHALLENGES.length);
+                
+                if (!gameState.completedChallenges.has(randomIndex) && 
+                    !usedIndices.has(randomIndex)) {
+                    selected.push({ ...CHALLENGES[randomIndex], originalIndex: randomIndex });
+                    usedIndices.add(randomIndex);
+                }
+            }
+
+            return selected;
+        }
+
+        // Renderizar desafios
+        function renderChallenges() {
+            challengesContainer.innerHTML = '';
+            
+            gameState.currentChallenges.forEach((challenge, index) => {
+                const card = document.createElement('div');
+                card.className = 'challenge-card';
+                card.innerHTML = `
+                    <div class="challenge-points">+${challenge.points} pontos</div>
+                    <div class="challenge-text">${challenge.text}</div>
+                    <button class="btn-complete" onclick="completeChallenge(${index})">
+                        ✅ Concluí!
+                    </button>
+                `;
+                challengesContainer.appendChild(card);
+            });
+        }
+
+        // Completar desafio
+        async function completeChallenge(index) {
+            const challenge = gameState.currentChallenges[index];
+            const now = Date.now();
+            const lastClick = gameState.lastClickTimes[challenge.originalIndex] || 0;
+
+            // Prevenção de cliques rápidos (3 segundos)
+            if (now - lastClick < 3000) {
+                return;
+            }
+
+            gameState.lastClickTimes[challenge.originalIndex] = now;
+            gameState.completedChallenges.add(challenge.originalIndex);
+            
+            // Adicionar pontos
+            gameState.score += challenge.points;
+            scoreDisplay.textContent = gameState.score;
+
+            // Salvar pontuação atualizada no Firebase
+            await savePlayerScore();
+
+            // Animação de pontos
+            showPointsPopup(challenge.points);
+
+            // Substituir desafio
+            const newChallenge = getRandomChallenges(1)[0];
+            gameState.currentChallenges[index] = newChallenge;
+            
+            renderChallenges();
+
+            // Atualizar ranking se estiver visível
+            if (!rankingSection.classList.contains('hidden')) {
+                await renderRanking();
+            }
+        }
+
+        // Mostrar popup de pontos
+        function showPointsPopup(points) {
+            const popup = document.createElement('div');
+            popup.className = 'points-popup';
+            popup.textContent = `+${points}`;
+            document.body.appendChild(popup);
+
+            setTimeout(() => {
+                popup.remove();
+            }, 1000);
+        }
+
+        // Toggle ranking
+        rankingBtn.addEventListener('click', async () => {
+            rankingSection.classList.toggle('hidden');
+            if (!rankingSection.classList.contains('hidden')) {
+                await renderRanking();
+                rankingSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        });
+
+        // Auto-atualizar ranking a cada 30 segundos
+        setInterval(async () => {
+            if (!rankingSection.classList.contains('hidden')) {
+                await renderRanking();
+            }
+        }, 30000);
+
+        // Focus no input ao carregar
+        window.addEventListener('load', () => {
+            nameInput.focus();
+        });
+
+        // Expor função globalmente
+        window.completeChallenge = completeChallenge;
+
+        console.log('🎉 Aplicativo pronto! Configure o Firebase e divirta-se!');
+    </script>
+</body>
+</html>
