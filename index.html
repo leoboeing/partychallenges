@@ -528,6 +528,348 @@
             color: var(--neon-blue);
             font-size: 0.9em;
         }
+        
+        .event-selector {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .event-label {
+            display: block;
+            font-size: 1em;
+            margin-bottom: 10px;
+            color: var(--neon-blue);
+            font-weight: 600;
+        }
+
+        .event-input {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 1em;
+            border: 2px solid var(--neon-purple);
+            border-radius: 12px;
+            background: rgba(168, 85, 247, 0.05);
+            color: var(--text-white);
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            outline: none;
+            margin-bottom: 10px;
+        }
+
+        .event-input:focus {
+            border-color: var(--neon-yellow);
+            background: rgba(255, 214, 0, 0.05);
+            box-shadow: 0 0 15px rgba(255, 214, 0, 0.2);
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            font-weight: 600;
+            border: 2px solid var(--neon-purple);
+            border-radius: 12px;
+            background: rgba(168, 85, 247, 0.1);
+            color: var(--neon-purple);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Fredoka', sans-serif;
+            margin-bottom: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(168, 85, 247, 0.2);
+            border-color: var(--neon-yellow);
+            color: var(--neon-yellow);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .event-list {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .event-item {
+            padding: 12px;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            border-left: 3px solid var(--neon-blue);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .event-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-left-color: var(--neon-pink);
+            transform: translateX(5px);
+        }
+
+        .event-item.selected {
+            background: rgba(0, 217, 255, 0.2);
+            border-left-color: var(--neon-yellow);
+        }
+
+        .event-name {
+            font-weight: 600;
+            color: var(--text-white);
+        }
+
+        .event-players {
+            font-size: 0.85em;
+            color: var(--text-gray);
+        }
+
+        .event-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            border-radius: 12px;
+            font-size: 0.75em;
+            font-weight: 700;
+            margin-left: 10px;
+        }
+
+        .divider-text {
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 0.9em;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        .divider-text::before,
+        .divider-text::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 40%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .divider-text::before {
+            left: 0;
+        }
+
+        .divider-text::after {
+            right: 0;
+        }
+
+        .event-info {
+            background: rgba(0, 217, 255, 0.1);
+            border: 2px solid var(--neon-blue);
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .event-info-title {
+            font-size: 0.85em;
+            color: var(--text-gray);
+            margin-bottom: 5px;
+        }
+
+        .event-info-name {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.2em;
+            color: var(--neon-yellow);
+            font-weight: 700;
+        }
+
+        .sets-selector {
+            margin-top: 15px;
+        }
+
+        .sets-list {
+            max-height: 250px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .set-checkbox-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .set-checkbox-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(3px);
+        }
+
+        .set-checkbox-item.checked {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .set-checkbox {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            cursor: pointer;
+            accent-color: var(--neon-pink);
+        }
+
+        .set-info {
+            flex: 1;
+        }
+
+        .set-name {
+            font-weight: 600;
+            color: var(--text-white);
+            margin-bottom: 3px;
+        }
+
+        .set-count {
+            font-size: 0.75em;
+            color: var(--text-gray);
+        }
+
+        .set-badge-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-left: 10px;
+        }
+
+        .sets-warning {
+            text-align: center;
+            color: var(--neon-orange);
+            font-size: 0.85em;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--neon-pink);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8em;
+            color: var(--neon-yellow);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5em;
+            color: var(--text-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--neon-pink);
+            transform: rotate(90deg);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            color: var(--neon-blue);
+            font-weight: 600;
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .loading-content {
+            text-align: center;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 6px solid rgba(255, 255, 255, 0.1);
+            border-top-color: var(--neon-pink);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
 
         @media (max-width: 480px) {
             .logo {
@@ -590,22 +932,56 @@
         <div class="particle"></div>
     </div>
 
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p style="color: var(--text-white); font-size: 1.2em;">Carregando...</p>
+        </div>
+    </div>
+
     <div class="container">
         <!-- Welcome Screen -->
         <div id="welcomeScreen" class="welcome-screen">
-            <h1 class="logo">🎉 Party Challenges!</h1>
-            <p class="subtitle">Complete desafios e domine a festa<br><small>🌐 Ranking compartilhado em tempo real</small></p>
+            <h1 class="logo">🎉 Party Challenge!</h1>
+            <p class="subtitle">Complete desafios e domine a festa<br><small>🎪 Escolha seu evento e participe!</small></p>
             
             <div class="input-group">
-                <label class="input-label">Como você se chama?</label>
-                <input 
-                    type="text" 
-                    id="nameInput" 
-                    class="name-input" 
-                    placeholder="Digite seu nome..."
-                    maxlength="20"
-                />
-                <button id="startBtn" class="btn-primary">Começar o Jogo! 🚀</button>
+                <!-- Seleção de Evento -->
+                <div class="event-selector">
+                    <label class="event-label">📍 Selecione o Evento:</label>
+                    
+                    <div id="eventListContainer" class="event-list">
+                        <div style="text-align: center; padding: 20px; color: var(--text-gray);">
+                            <div class="spinner"></div>
+                            <p style="margin-top: 10px;">Carregando eventos...</p>
+                        </div>
+                    </div>
+
+                    <div class="divider-text">ou</div>
+
+                    <button id="openCreateEventBtn" class="btn-secondary">
+                        ➕ Criar Novo Evento
+                    </button>
+                </div>
+
+                <!-- Nome do Jogador -->
+                <div style="margin-top: 20px;">
+                    <label class="input-label">Como você se chama?</label>
+                    <input 
+                        type="text" 
+                        id="nameInput" 
+                        class="name-input" 
+                        placeholder="Digite seu nome..."
+                        maxlength="20"
+                    />
+                </div>
+
+                <button id="startBtn" class="btn-primary" disabled>
+                    Começar o Jogo! 🚀
+                </button>
+                <p id="eventWarning" style="text-align: center; color: var(--neon-orange); font-size: 0.85em; margin-top: 10px; display: none;">
+                    ⚠️ Selecione um evento primeiro
+                </p>
             </div>
         </div>
 
@@ -615,6 +991,10 @@
                 <div class="player-info">
                     <div class="player-name" id="playerNameDisplay"></div>
                     <div class="player-score"><span id="scoreDisplay">0</span> pts</div>
+                </div>
+                <div class="event-info">
+                    <div class="event-info-title">Evento:</div>
+                    <div class="event-info-name" id="eventNameDisplay"></div>
                 </div>
                 <button id="rankingBtn" class="menu-btn">🏆 Ranking</button>
             </div>
@@ -631,6 +1011,45 @@
                     <p>Carregando ranking...</p>
                 </div>
                 <ul id="rankingList" class="ranking-list"></ul>
+            </div>
+        </div>
+        <!-- Modal de Criação de Evento -->
+        <div id="createEventModal" class="modal">
+            <div class="modal-content">
+                <h2 class="modal-header">➕ Criar Novo Evento</h2>
+                
+                <div class="form-group">
+                    <label class="form-label">Nome do Evento:</label>
+                    <input 
+                        type="text" 
+                        id="modalEventName" 
+                        class="event-input" 
+                        placeholder="Ex: Festa de Aniversário"
+                        maxlength="30"
+                    />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Escolha os Sets de Desafios:</label>
+                    <div id="setsCheckboxList" class="sets-list">
+                        <!-- Sets serão inseridos aqui -->
+                    </div>
+                    <div id="challengePreview" style="display: none; margin-top: 15px; padding: 15px; background: rgba(0,0,0,0.2); border-radius: 10px;">
+                        <div style="font-size: 0.9em; color: var(--text-gray); margin-bottom: 10px;">
+                            📝 Preview: <span id="totalChallenges">0</span> desafios selecionados
+                        </div>
+                        <div id="previewList" style="max-height: 150px; overflow-y: auto; font-size: 0.85em; color: var(--text-gray);">
+                        </div>
+                    </div>
+                    <p id="setsWarning" class="sets-warning">⚠️ Selecione pelo menos um set</p>
+                </div>
+
+                <button id="confirmCreateEventBtn" class="btn-primary">
+                    🎪 Criar Evento
+                </button>
+                <button id="cancelCreateEventBtn" class="btn-secondary" style="margin-top: 10px;">
+                    ❌ Cancelar
+                </button>
             </div>
         </div>
     </div>
@@ -696,63 +1115,80 @@
         console.log('✅ Firebase inicializado com sucesso!');
 
         // ============================================
-        // DESAFIOS DO JOGO
+        // SETS DE DESAFIOS
         // ============================================
-        const CHALLENGES = [
-            { text: "Elogiar um desconhecido sinceramente", points: 15, penalty: 7 },
-            { text: "Tirar uma foto engraçada com alguém", points: 10, penalty: 5 },
-            { text: "Ensinar alguém um passo de dança", points: 20, penalty: 10 },
-            { text: "Fazer alguém dizer 'eu te amo'", points: 25, penalty: 12 },
-            { text: "Contar uma piada e todo mundo rir", points: 20, penalty: 10 },
-            { text: "Descobrir o signo de 3 pessoas", points: 15, penalty: 7 },
-            { text: "Receber um abraço de alguém novo", points: 10, penalty: 5 },
-            { text: "Fazer alguém te dar um high-five", points: 10, penalty: 5 },
-            { text: "Cantar uma música para alguém", points: 20, penalty: 10 },
-            { text: "Ganhar um elogio de alguém", points: 15, penalty: 7 },
-            { text: "Descobrir um talento secreto de alguém", points: 20, penalty: 10 },
-            { text: "Fazer alguém contar um segredo leve", points: 25, penalty: 12 },
-            { text: "Conseguir que alguém faça um elogio para outra pessoa", points: 15, penalty: 7 },
-            // Quebra-gelo
-            { text: "Oferecer um copo de água para alguém", points: 5, penalty: 10 },
-            { text: "Fazer um brinde com pelo menos 3 pessoas", points: 5, penalty: 10 },
-            { text: "Descobrir o nome de alguém que você ainda não conhece", points: 5, penalty: 10 },
-            { text: "Elogiar sinceramente um desconhecido", points: 10, penalty: 10 },
-            { text: "Perguntar a alguém como foi o dia dela", points: 5, penalty: 10 },
-            { text: "Fazer alguém sorrir (vale micro sorriso)", points: 5, penalty: 10 },
-            { text: "Bater palma no ritmo de uma música por 10 segundos", points: 5, penalty: 10 },
-            { text: "Dar um cumprimento criativo (não pode ser aperto de mão comum)", points: 10, penalty: 10 },
-            // Sociais divertidos
-            { text: "Fazer alguém rir de verdade", points: 10, penalty: 10 },
-            { text: "Conseguir um 'sim' de alguém para qualquer pergunta", points: 10, penalty: 5 },
-            { text: "Convencer alguém a dançar nem que seja por 5 segundos", points: 15, penalty: 7 },
-            { text: "Contar uma história absurda e alguém acreditar", points: 15, penalty: 7 },
-            { text: "Fazer alguém repetir uma frase engraçada", points: 10, penalty: 5 },
-            { text: "Convencer duas pessoas que não se conhecem a se cumprimentarem", points: 10, penalty: 5 },
-            { text: "Criar um apelido para alguém e fazer ela aceitar", points: 10, penalty: 5 },
-            { text: "Fazer alguém brindar por um motivo totalmente aleatório", points: 10, penalty: 5 },
-            // Carisma / ousadia
-            { text: "Iniciar uma conversa com alguém totalmente desconhecido", points: 10, penalty: 5 },
-            { text: "Fazer um elogio criativo (não pode ser aparência óbvia)", points: 15, penalty: 7 },
-            { text: "Convencer alguém a tirar uma foto fazendo pose estranha", points: 15, penalty: 7 },
-            { text: "Fazer alguém te contar um segredo inofensivo", points: 15, penalty: 7 },
-            { text: "Apresentar duas pessoas como se fossem velhos amigos", points: 10, penalty: 5 },
-            { text: "Fazer alguém mudar de lugar (levantar, sentar ou trocar cadeira)", points: 10, penalty: 5 },
-            // Engraçados / performáticos
-            { text: "Fingir que você conhece alguém há anos (sem exagerar)", points: 15, penalty: 7 },
-            { text: "Contar uma mentira absurda e alguém acreditar", points: 15, penalty: 7 },
-            { text: "Fazer uma dancinha aleatória por 5 segundos", points: 15, penalty: 7 },
-            { text: "Inventar um mini discurso de agradecimento", points: 10, penalty: 5 },
-            { text: "Criar um grito de guerra improvisado", points: 15, penalty: 7 },
-            { text: "Fingir que está sendo entrevistado por 10 segundos", points: 10, penalty: 5 },
-            { text: "Fazer uma comemoração exagerada por algo pequeno", points: 10, penalty: 5 },
-            // Caóticos leves
-            { text: "Convencer alguém a brindar sem motivo nenhum", points: 10, penalty: 5 },
-            { text: "Fazer alguém repetir um trava-língua", points: 10, penalty: 5 },
-            { text: "Criar uma regra nova da festa e fazer alguém aceitar", points: 15, penalty: 7 },
-            { text: "Fazer alguém te imitar por 10 segundos", points: 15, penalty: 7 },
-            { text: "Convencer alguém que já é muito tarde ou muito cedo", points: 10, penalty: 5 },
-            { text: "Começar uma contagem regressiva e fazer alguém entrar junto", points: 10, penalty: 5 }
-        ];
+        const CHALLENGE_SETS = {
+            faceis: {
+                name: "🟢 Desafios Fáceis",
+                color: "#00FF88",
+                challenges: [
+                    { text: "Oferecer um copo de água para alguém", points: 10, penalty: 5 },
+                    { text: "Conseguir uma resposta 'sim' de alguém", points: 10, penalty: 5 },
+                    { text: "Fazer alguém te dar um high-five", points: 10, penalty: 5 },
+                    { text: "Receber um abraço de alguém novo", points: 10, penalty: 5 },
+                    { text: "Elogiar um desconhecido sinceramente", points: 15, penalty: 7 },
+                    { text: "Trocar de lugar com alguém", points: 10, penalty: 5 },
+                    { text: "Tirar uma foto engraçada com alguém", points: 10, penalty: 5 },
+                    { text: "Ganhar um elogio de alguém", points: 15, penalty: 7 }
+                ]
+            },
+            
+            sociais: {
+                name: "💬 Desafios Sociais",
+                color: "#FF2E97",
+                challenges: [
+                    { text: "Propor um brinde criativo", points: 15, penalty: 7 },
+                    { text: "Fazer alguém rir alto", points: 15, penalty: 7 },
+                    { text: "Contar uma piada e todo mundo rir", points: 20, penalty: 10 },
+                    { text: "Descobrir o signo de 3 pessoas", points: 15, penalty: 7 },
+                    { text: "Fazer alguém imitar você", points: 15, penalty: 7 },
+                    { text: "Descobrir um talento secreto de alguém", points: 20, penalty: 10 },
+                    { text: "Conseguir que alguém faça um elogio para outra pessoa", points: 15, penalty: 7 }
+                ]
+            },
+            
+            dificeis: {
+                name: "🔴 Desafios Difíceis",
+                color: "#FFD600",
+                challenges: [
+                    { text: "Contar uma mentira e alguém acreditar", points: 20, penalty: 10 },
+                    { text: "Ensinar alguém um passo de dança", points: 20, penalty: 10 },
+                    { text: "Fazer alguém dizer 'eu te amo'", points: 25, penalty: 12 },
+                    { text: "Cantar uma música para alguém", points: 20, penalty: 10 },
+                    { text: "Fazer alguém contar um segredo leve", points: 25, penalty: 12 }
+                ]
+            },
+            
+            ao_ar_livre: {
+                name: "🌳 Desafios ao Ar Livre",
+                color: "#00D9FF",
+                challenges: [
+                    { text: "Encontrar uma folha de árvore em formato de coração", points: 15, penalty: 7 },
+                    { text: "Fazer alguém olhar para o céu junto com você", points: 10, penalty: 5 },
+                    { text: "Tirar foto com um animal (cachorro, gato, pássaro)", points: 20, penalty: 10 },
+                    { text: "Fazer uma corrida até um ponto e voltar", points: 15, penalty: 7 },
+                    { text: "Encontrar algo azul na natureza", points: 10, penalty: 5 },
+                    { text: "Fazer sombra de animal com as mãos", points: 15, penalty: 7 },
+                    { text: "Gritar algo motivacional bem alto", points: 20, penalty: 10 }
+                ]
+            },
+            
+            criativos: {
+                name: "🎨 Desafios Criativos",
+                color: "#A855F7",
+                challenges: [
+                    { text: "Inventar um apelido engraçado para alguém", points: 15, penalty: 7 },
+                    { text: "Criar uma rima com o nome de alguém", points: 20, penalty: 10 },
+                    { text: "Fazer uma pose de estátua por 30 segundos", points: 15, penalty: 7 },
+                    { text: "Imitar um personagem famoso", points: 20, penalty: 10 },
+                    { text: "Desenhar algo no ar e alguém adivinhar", points: 25, penalty: 12 },
+                    { text: "Criar um cumprimento secreto com alguém", points: 20, penalty: 10 }
+                ]
+            }
+        };
+
+        // Array de desafios será montado dinamicamente baseado nos sets escolhidos
+        let CHALLENGES = [];
 
         // Configuração: número de desafios simultâneos na tela
         const NUM_DESAFIOS_SIMULTANEOS = 3; // ALTERE ESTE NÚMERO (1, 2, 3, 4, etc.)
@@ -763,11 +1199,17 @@
         let gameState = {
             playerName: '',
             playerId: '',
+            eventId: '',        // NOVO
+            eventName: '',      // NOVO
             score: 0,
             completedChallenges: new Set(),
             currentChallenges: [],
             lastClickTimes: {}
         };
+
+        let selectedEventId = null;
+        let availableEvents = [];
+        let selectedSets = []; // Sets selecionados ao criar evento
 
         // ============================================
         // ELEMENTOS DOM
@@ -783,6 +1225,16 @@
         const rankingSection = document.getElementById('rankingSection');
         const rankingList = document.getElementById('rankingList');
         const rankingLoading = document.getElementById('rankingLoading');
+        const eventListContainer = document.getElementById('eventListContainer');
+        const eventWarning = document.getElementById('eventWarning');
+        const eventNameDisplay = document.getElementById('eventNameDisplay');
+        const openCreateEventBtn = document.getElementById('openCreateEventBtn');
+        const createEventModal = document.getElementById('createEventModal');
+        const modalEventName = document.getElementById('modalEventName');
+        const setsCheckboxList = document.getElementById('setsCheckboxList');
+        const confirmCreateEventBtn = document.getElementById('confirmCreateEventBtn');
+        const cancelCreateEventBtn = document.getElementById('cancelCreateEventBtn');
+        const setsWarning = document.getElementById('setsWarning');
 
         // ============================================
         // FUNÇÕES FIREBASE
@@ -793,10 +1245,10 @@
             return 'player_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
         }
 
-        // Buscar jogador existente pelo nome
-        async function findPlayerByName(name) {
+        // Buscar jogador existente pelo nome NO EVENTO ESPECÍFICO
+        async function findPlayerByName(name, eventId) {
             try {
-                const snapshot = await database.ref('party_players').once('value');
+                const snapshot = await database.ref(`party_players/${eventId}`).once('value');
                 let foundPlayer = null;
                 
                 snapshot.forEach((child) => {
@@ -816,24 +1268,28 @@
             }
         }
 
-        // Salvar pontuação no Firebase
+        // Salvar pontuação no Firebase (dentro do evento específico)
         async function savePlayerScore() {
             try {
-                await database.ref(`party_players/${gameState.playerId}`).set({
+                await database.ref(`party_players/${gameState.eventId}/${gameState.playerId}`).set({
                     name: gameState.playerName,
                     score: gameState.score,
                     lastUpdate: Date.now()
                 });
+                
+                // Atualizar contador de jogadores do evento
+                await updateEventPlayerCount(gameState.eventId);
+                
                 console.log('✅ Pontuação salva no Firebase!');
             } catch (error) {
                 console.error('❌ Erro ao salvar pontuação:', error);
             }
         }
 
-        // Carregar ranking do Firebase
+        // Carregar ranking do Firebase (apenas do evento específico)
         async function loadRanking() {
             try {
-                const snapshot = await database.ref('party_players').once('value');
+                const snapshot = await database.ref(`party_players/${gameState.eventId}`).once('value');
                 const players = [];
                 
                 snapshot.forEach((child) => {
@@ -891,6 +1347,306 @@
         }
 
         // ============================================
+        // FUNÇÕES DE GERENCIAMENTO DE EVENTOS
+        // ============================================
+
+        // ============================================
+        // FUNÇÕES DE MODAL E SETS
+        // ============================================
+
+        // Renderizar checkboxes de sets
+        function renderSetsCheckboxes() {
+            let html = '';
+            
+            Object.keys(CHALLENGE_SETS).forEach(setKey => {
+                const set = CHALLENGE_SETS[setKey];
+                html += `
+                    <div class="set-checkbox-item" onclick="toggleSet('${setKey}')">
+                        <input 
+                            type="checkbox" 
+                            id="set_${setKey}" 
+                            class="set-checkbox"
+                            onclick="event.stopPropagation(); toggleSet('${setKey}')"
+                        />
+                        <div class="set-info">
+                            <div class="set-name">${set.name}</div>
+                            <div class="set-count">${set.challenges.length} desafios</div>
+                        </div>
+                        <div class="set-badge-color" style="background: ${set.color};"></div>
+                    </div>
+                `;
+            });
+            
+            setsCheckboxList.innerHTML = html;
+        }
+
+        // Toggle seleção de set
+        function toggleSet(setKey) {
+            const checkbox = document.getElementById(`set_${setKey}`);
+            checkbox.checked = !checkbox.checked;
+            
+            if (checkbox.checked) {
+                if (!selectedSets.includes(setKey)) {
+                    selectedSets.push(setKey);
+                }
+            } else {
+                selectedSets = selectedSets.filter(s => s !== setKey);
+            }
+            
+            updateSetCheckboxStyles();
+            setsWarning.style.display = 'none';
+            updateChallengePreview();
+        }
+
+        // Atualizar estilos dos checkboxes
+        function updateSetCheckboxStyles() {
+            Object.keys(CHALLENGE_SETS).forEach(setKey => {
+                const cb = document.getElementById(`set_${setKey}`);
+                if (!cb) return; // checkbox ainda não existe no DOM
+
+                const item = cb.closest('.set-checkbox-item');
+                if (!item) return; // estrutura inesperada
+
+                if (cb.checked) {
+                    item.classList.add('checked');
+                    item.style.borderLeftColor = CHALLENGE_SETS[setKey].color;
+                } else {
+                    item.classList.remove('checked');
+                    item.style.borderLeftColor = 'transparent';
+                }
+            });
+        }
+
+
+        // Abrir modal de criação
+        function openCreateEventModal() {
+            selectedSets = [];
+            modalEventName.value = '';
+            
+            // Desmarcar todos os checkboxes
+            Object.keys(CHALLENGE_SETS).forEach(setKey => {
+                const checkbox = document.getElementById(`set_${setKey}`);
+                if (checkbox) checkbox.checked = false;
+            });
+            
+            renderSetsCheckboxes();
+            updateSetCheckboxStyles();
+            createEventModal.classList.add('active');
+            setsWarning.style.display = 'none';
+        }
+
+        // Fechar modal
+        function closeCreateEventModal() {
+            createEventModal.classList.remove('active');
+        }
+
+        // Expor funções para uso inline
+        window.toggleSet = toggleSet;
+
+        // Criar novo evento (com sets selecionados)
+        async function createEvent() {
+            const eventName = modalEventName.value.trim();
+            
+            if (!eventName) {
+                modalEventName.style.borderColor = 'var(--neon-orange)';
+                modalEventName.placeholder = 'Digite o nome do evento!';
+                return;
+            }
+
+            if (selectedSets.length === 0) {
+                setsWarning.style.display = 'block';
+                setsWarning.textContent = '⚠️ Selecione pelo menos um set de desafios!';
+                return;
+            }
+
+            // Validar que os sets selecionados existem
+            const validSets = selectedSets.filter(setKey => CHALLENGE_SETS[setKey]);
+            if (validSets.length === 0) {
+                alert('Erro: Nenhum set válido selecionado.');
+                return;
+            }
+
+            // Verificar se já existe evento com mesmo nome
+            const eventExists = availableEvents.some(e => 
+                e.name.toLowerCase() === eventName.toLowerCase()
+            );
+            
+            if (eventExists) {
+                setsWarning.style.display = 'block';
+                setsWarning.textContent = '⚠️ Já existe um evento com este nome!';
+                modalEventName.style.borderColor = 'var(--neon-orange)';
+                return;
+            }
+
+            confirmCreateEventBtn.disabled = true;
+            confirmCreateEventBtn.textContent = 'Criando...';
+
+            try {
+                const eventId = 'event_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                
+                await database.ref(`events/${eventId}`).set({
+                    name: eventName,
+                    createdAt: Date.now(),
+                    playerCount: 0,
+                    challengeSets: validSets // Salvar sets escolhidos
+                });
+
+                console.log(`✅ Evento criado: ${eventName} com sets: ${selectedSets.join(', ')}`);
+                
+                closeCreateEventModal();
+                await loadEvents();
+                selectEvent(eventId);
+
+            } catch (error) {
+                console.error('❌ Erro ao criar evento:', error);
+                alert('Erro ao criar evento. Tente novamente.');
+            }
+
+            confirmCreateEventBtn.disabled = false;
+            confirmCreateEventBtn.textContent = '🎪 Criar Evento';
+        }
+
+        // Construir array de desafios baseado nos sets do evento
+        function buildChallengesFromSets(eventSets) {
+            CHALLENGES = [];
+            
+            if (!eventSets || eventSets.length === 0) {
+                console.warn('⚠️ Nenhum set definido para o evento. Usando set padrão.');
+                eventSets = ['faceis']; // Fallback para set fácil ao invés de todos
+            }
+            
+            eventSets.forEach(setKey => {
+                if (CHALLENGE_SETS[setKey]) {
+                    CHALLENGES = CHALLENGES.concat(CHALLENGE_SETS[setKey].challenges);
+                } else {
+                    console.warn(`⚠️ Set inválido: ${setKey}`);
+                }
+            });
+            
+            if (CHALLENGES.length === 0) {
+                console.error('❌ Nenhum desafio foi carregado!');
+                // Fallback de emergência
+                CHALLENGES = CHALLENGE_SETS.faceis.challenges;
+            }
+            
+            console.log(`✅ ${CHALLENGES.length} desafios carregados dos sets: ${eventSets.join(', ')}`);
+        }
+
+        function showLoading() {
+            document.getElementById('loadingOverlay').classList.add('active');
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.remove('active');
+        }
+
+        // Carregar lista de eventos
+        async function loadEvents() {
+            showLoading();
+            try {
+                const snapshot = await database.ref('events').once('value');
+                availableEvents = [];
+
+                snapshot.forEach((child) => {
+                    availableEvents.push({
+                        id: child.key,
+                        ...child.val()
+                    });
+                });
+
+                // Ordenar por data de criação (mais recentes primeiro)
+                availableEvents.sort((a, b) => b.createdAt - a.createdAt);
+
+                renderEventList();
+            } catch (error) {
+                console.error('❌ Erro ao carregar eventos:', error);
+                eventListContainer.innerHTML = '<p style="text-align: center; padding: 20px; color: var(--neon-orange);">Erro ao carregar eventos</p>';
+            } finally {
+            hideLoading();
+            }
+        }
+
+        // Renderizar lista de eventos
+        function renderEventList() {
+            if (availableEvents.length === 0) {
+                eventListContainer.innerHTML = '<p style="text-align: center; padding: 20px; color: var(--text-gray);">Nenhum evento ainda. Crie o primeiro!</p>';
+                return;
+            }
+
+            let html = '';
+            availableEvents.forEach(event => {
+                const isSelected = selectedEventId === event.id;
+                const sets = event.challengeSets || [];
+                
+                // Mostrar bolinhas coloridas dos sets
+                let setsHtml = '';
+                if (sets.length > 0) {
+                    setsHtml = '<div style="display: flex; gap: 5px; margin-top: 5px;">';
+                    sets.forEach(setKey => {
+                        const set = CHALLENGE_SETS[setKey];
+                        if (set) {
+                            setsHtml += `<div style="width: 8px; height: 8px; border-radius: 50%; background: ${set.color};" title="${set.name}"></div>`;
+                        }
+                    });
+                    setsHtml += '</div>';
+                }
+                
+                html += `
+                    <div class="event-item ${isSelected ? 'selected' : ''}" onclick="selectEvent('${event.id}')">
+                        <div style="flex: 1;">
+                            <div class="event-name">🎪 ${event.name}</div>
+                            <div class="event-players" style="font-size: 0.75em; color: var(--text-gray); margin-top: 3px;">
+                                ${sets.length} ${sets.length === 1 ? 'set' : 'sets'} de desafios
+                            </div>
+                            ${setsHtml}
+                        </div>
+                        <div class="event-badge">${event.playerCount || 0} 👥</div>
+                    </div>
+                `;
+            });
+
+            eventListContainer.innerHTML = html;
+        }
+
+        // Selecionar evento
+        function selectEvent(eventId) {
+            selectedEventId = eventId;
+            const event = availableEvents.find(e => e.id === eventId);
+            
+            if (event) {
+                gameState.eventId = eventId;
+                gameState.eventName = event.name;
+                
+                // Limpar desafios completados ao trocar de evento
+                gameState.completedChallenges.clear();
+                gameState.lastClickTimes = {};
+
+                // Construir desafios baseado nos sets do evento
+                buildChallengesFromSets(event.challengeSets || []);
+                
+                renderEventList();
+                startBtn.disabled = false;
+                eventWarning.style.display = 'none';
+                
+                console.log(`✅ Evento selecionado: ${event.name}`);
+            }
+        }
+
+        // Atualizar contador de jogadores do evento
+        async function updateEventPlayerCount(eventId) {
+            try {
+                const snapshot = await database.ref(`party_players/${eventId}`).once('value');
+                const playerCount = snapshot.numChildren();
+                
+                await database.ref(`events/${eventId}`).update({
+                    playerCount: playerCount
+                });
+            } catch (error) {
+                console.error('❌ Erro ao atualizar contador:', error);
+            }
+        }
+
+        // ============================================
         // FUNÇÕES DO JOGO
         // ============================================
 
@@ -901,6 +1657,19 @@
         });
 
         async function startGame() {
+            // Verificar se evento foi selecionado
+            if (!selectedEventId) {
+                eventWarning.style.display = 'block';
+                eventWarning.textContent = '⚠️ Selecione ou crie um evento primeiro!';
+                return;
+            }
+
+                // Verificar se desafios foram carregados
+            if (CHALLENGES.length === 0) {
+                alert('Erro: Nenhum desafio disponível para este evento.');
+                return;
+            }
+
             const name = nameInput.value.trim();
             if (!name) {
                 nameInput.style.borderColor = 'var(--neon-orange)';
@@ -913,8 +1682,8 @@
 
             gameState.playerName = name;
             
-            // NOVO: Verificar se jogador já existe
-            const existingPlayer = await findPlayerByName(name);
+            // Verificar se jogador já existe NO EVENTO ESPECÍFICO
+            const existingPlayer = await findPlayerByName(name, gameState.eventId);
             
             if (existingPlayer) {
                 // Jogador encontrado - usar dados existentes
@@ -931,6 +1700,7 @@
             
             playerNameDisplay.textContent = name;
             scoreDisplay.textContent = gameState.score;
+            eventNameDisplay.textContent = gameState.eventName;
 
             welcomeScreen.classList.add('hidden');
             gameScreen.classList.remove('hidden');
@@ -948,11 +1718,11 @@
             renderChallenges();
         }
 
-        // Obter desafios aleatórios
         function getRandomChallenges(count) {
-            const availableChallenges = CHALLENGES.filter((_, index) => 
-                !gameState.completedChallenges.has(index)
-            );
+            const availableChallenges = CHALLENGES.filter((challenge) => {
+                const challengeId = getChallengeId(challenge);
+                return !gameState.completedChallenges.has(challengeId);
+            });
 
             if (availableChallenges.length === 0) {
                 gameState.completedChallenges.clear();
@@ -960,19 +1730,49 @@
             }
 
             const selected = [];
-            const usedIndices = new Set();
+            const usedIds = new Set();
 
             while (selected.length < count && selected.length < availableChallenges.length) {
-                const randomIndex = Math.floor(Math.random() * CHALLENGES.length);
+                const randomIndex = Math.floor(Math.random() * availableChallenges.length);
+                const challenge = availableChallenges[randomIndex];
+                const challengeId = getChallengeId(challenge);
                 
-                if (!gameState.completedChallenges.has(randomIndex) && 
-                    !usedIndices.has(randomIndex)) {
-                    selected.push({ ...CHALLENGES[randomIndex], originalIndex: randomIndex });
-                    usedIndices.add(randomIndex);
+                if (!usedIds.has(challengeId)) {
+                    selected.push({ ...challenge, challengeId });
+                    usedIds.add(challengeId);
                 }
             }
 
             return selected;
+        }
+
+        function updateChallengePreview() {
+            const preview = document.getElementById('challengePreview');
+            const totalElement = document.getElementById('totalChallenges');
+            const listElement = document.getElementById('previewList');
+            
+            if (selectedSets.length === 0) {
+                preview.style.display = 'none';
+                return;
+            }
+            
+            preview.style.display = 'block';
+            
+            let total = 0;
+            let html = '<ul style="margin: 0; padding-left: 20px;">';
+            
+            selectedSets.forEach(setKey => {
+                const set = CHALLENGE_SETS[setKey];
+                if (set) {
+                    total += set.challenges.length;
+                    html += `<li style="margin: 5px 0;">${set.name}: ${set.challenges.length} desafios</li>`;
+                }
+            });
+            
+            html += '</ul>';
+            
+            totalElement.textContent = total;
+            listElement.innerHTML = html;
         }
 
         // Renderizar desafios
@@ -996,19 +1796,31 @@
             });
         }
 
+        // Gerar ID único para desafio (hash simples do texto)
+        function getChallengeId(challenge) {
+            let hash = 0;
+            const str = challenge.text;
+            for (let i = 0; i < str.length; i++) {
+                const char = str.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash;
+            }
+            return 'ch_' + Math.abs(hash);
+        }
+
         // Completar desafio
         async function completeChallenge(index) {
             const challenge = gameState.currentChallenges[index];
             const now = Date.now();
-            const lastClick = gameState.lastClickTimes[challenge.originalIndex] || 0;
+            const lastClick = gameState.lastClickTimes[challenge.challengeId] || 0;
 
             // Prevenção de cliques rápidos (3 segundos)
             if (now - lastClick < 3000) {
                 return;
             }
 
-            gameState.lastClickTimes[challenge.originalIndex] = now;
-            gameState.completedChallenges.add(challenge.originalIndex);
+            gameState.lastClickTimes[challenge.challengeId] = now;
+            gameState.completedChallenges.add(challenge.challengeId);
             
             // Adicionar pontos
             gameState.score += challenge.points;
@@ -1036,15 +1848,15 @@
         async function skipChallenge(index) {
             const challenge = gameState.currentChallenges[index];
             const now = Date.now();
-            const lastClick = gameState.lastClickTimes[challenge.originalIndex] || 0;
+            const lastClick = gameState.lastClickTimes[challenge.challengeId] || 0;
 
             // Prevenção de cliques rápidos (3 segundos)
             if (now - lastClick < 3000) {
                 return;
             }
 
-            gameState.lastClickTimes[challenge.originalIndex] = now;
-            gameState.completedChallenges.add(challenge.originalIndex);
+            gameState.lastClickTimes[challenge.challengeId] = now;
+            gameState.completedChallenges.add(challenge.challengeId);
             
             // Remover pontos (penalidade)
             gameState.score = Math.max(0, gameState.score - challenge.penalty);
@@ -1102,6 +1914,21 @@
             }
         });
 
+        openCreateEventBtn.addEventListener('click', openCreateEventModal);
+        confirmCreateEventBtn.addEventListener('click', createEvent);
+        cancelCreateEventBtn.addEventListener('click', closeCreateEventModal);
+
+        modalEventName.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && selectedSets.length > 0) createEvent();
+        });
+
+        // Fechar modal ao clicar fora
+        createEventModal.addEventListener('click', (e) => {
+            if (e.target === createEventModal) {
+                closeCreateEventModal();
+            }
+        });
+
         // Auto-atualizar ranking a cada 30 segundos
         setInterval(async () => {
             if (!rankingSection.classList.contains('hidden')) {
@@ -1109,19 +1936,21 @@
             }
         }, 30000);
 
-        // Focus no input ao carregar
-        window.addEventListener('load', () => {
+        // Carregar eventos ao iniciar
+        window.addEventListener('load', async () => {
+            await loadEvents();
             nameInput.focus();
         });
-
-        // Expor função globalmente
-        window.completeChallenge = completeChallenge;
 
         // Expor funções globalmente
         window.completeChallenge = completeChallenge;
         window.skipChallenge = skipChallenge;
 
+        // Expor função selectEvent globalmente
+        window.selectEvent = selectEvent;
+
         console.log('🎉 Aplicativo pronto! Configure o Firebase e divirta-se!');
     </script>
+
 </body>
 </html>
